@@ -65,6 +65,7 @@ public class SneakerController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
         }
 
+
         return ResponseEntity.noContent().build();
     }
 
