@@ -11,7 +11,7 @@ import java.util.List;
 // @Service tells Spring to create one SneakerService (a bean) and hand it to whoever needs it.
 @Service
 public class SneakerService {
-    private final SneakerRepository sneakerRepository ;
+    private final SneakerRepository sneakerRepository;
 
     public SneakerService(SneakerRepository sneakerRepository) {
         this.sneakerRepository = sneakerRepository;
@@ -22,13 +22,29 @@ public class SneakerService {
         return sneakerRepository.findAll();
     }
 
-    public Sneaker getById(int id){
+    public Sneaker getById(int id) {
         return sneakerRepository.findById(id).orElse(null);
     }
 
-    public Sneaker create(Sneaker sneaker){
+    public Sneaker create(Sneaker sneaker) {
 
         sneaker.setSneakerId(0);
         return sneakerRepository.save(sneaker);
+    }
+
+    public Sneaker update(int id, Sneaker sneaker) {
+        Sneaker existing = sneakerRepository.findById(id).orElse(null);
+        if (existing == null) {
+            return null;
+        }
+
+        existing.setBrand(sneaker.getBrand());
+        existing.setLimitedEdition(sneaker.isLimitedEdition());
+        existing.setModel(sneaker.getModel());
+        existing.setPrice(sneaker.getPrice());
+        existing.setReleaseYear(sneaker.getReleaseYear());
+
+        return sneakerRepository.save(existing);
+
     }
 }
