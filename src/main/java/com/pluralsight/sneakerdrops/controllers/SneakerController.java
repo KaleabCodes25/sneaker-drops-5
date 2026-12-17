@@ -46,5 +46,16 @@ public class SneakerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    @PutMapping("/{id}")
+    public Sneaker update(@PathVariable int id, @RequestBody Sneaker sneaker) {
+        Sneaker updated = sneakerService.update(id, sneaker);
+
+        if (updated == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
+        }
+
+        return updated;
+    }
+
 
 }
